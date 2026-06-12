@@ -7,15 +7,15 @@ from core.choices.observation import (
     ProcessingStage,
     ObservationStatus,
 )
-from observations.observation_service import ObservationService
-from events.event_service import EventService
+from services.observations.observation_service import ObservationService
+from services.events.event_service import EventService
 from core.choices.event import EventType
 
 
 class MemoryService:
     
-    @transaction.atomic
     @classmethod
+    @transaction.atomic
     def create_from_observation(cls, observation):
         memory = Memory.objects.create(
             namespace=observation.namespace,
@@ -30,11 +30,11 @@ class MemoryService:
         
         ObservationService.update_state(
             observation,
-            status=ObservationStatus.COMPLETED,
+            status=ObservationStatus.PROCESSING,
             stage=ProcessingStage.MEMORY_CREATED
         )
         
-        EventService.create(
+        EventService.create_event(
             event_type=EventType.MEMORY_CREATED,
             entity_type="memory",
             entity_id=memory.id,

@@ -49,6 +49,7 @@ INSTALLED_APPS = [
     'observations',
     'namespaces',
     'sources',
+    'rest_framework',
 ]
 
 MIDDLEWARE = [

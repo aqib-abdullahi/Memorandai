@@ -14,7 +14,7 @@ class EventService:
         if payload is None:
             payload = {}
         
-        return Event.objects.cerate(
+        return Event.objects.create(
             event_type=event_type,
             entity_type=entity_type,
             entity_id=entity_id,

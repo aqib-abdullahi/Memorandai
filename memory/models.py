@@ -71,10 +71,10 @@ class Memory(BaseModel):
             ),
         ]
 
-from pgvector.django import VectorField
+# from pgvector.django import VectorField
 
 class MemoryContent(BaseModel):
-    memory = models,models.OneToOneField(
+    memory = models.OneToOneField(
         Memory,
         on_delete=models.CASCADE,
         related_name="content_record"

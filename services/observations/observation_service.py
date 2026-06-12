@@ -4,7 +4,7 @@ from core.choices.observation import(
     ProcessingStage,
 )
 from core.choices.event import EventType
-from events.event_service import EventService
+from services.events.event_service import EventService
 
 
 class ObservationService:
