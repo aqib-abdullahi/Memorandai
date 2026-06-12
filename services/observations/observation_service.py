@@ -1,0 +1,57 @@
+from observations.models import Observation
+from core.choices.observation import(
+    ObservationStatus,
+    ProcessingStage,
+)
+from core.choices.event import EventType
+from events.event_service import EventService
+
+
+class ObservationService:
+    
+    @classmethod
+    def create(
+        cls,
+        namespace,
+        agent,
+        source,
+        content,
+    ):
+        observation = Observation.objects.create(
+            namespace=namespace,
+            agent=agent,
+            source=source,
+            raw_content=content,
+            status=ObservationStatus.PENDING,
+            processing_stage=ProcessingStage.RECEIVED,
+        )
+        EventService.create_event(
+            event_type=EventType.OBSERVATION_CREATED,
+            entity_type="observation",
+            entity_id=observation.id
+        )
+        
+        return observation
+    
+    @classmethod
+    def update_state(
+        cls,
+        observation,
+        status=None,
+        stage=None,
+    ):
+        
+        if status:
+            observation.status = status
+        
+        if stage:
+            observation.processing_stage = stage
+        
+        observation.save(
+            update_fields=[
+                "status",
+                "processing_stage",
+            ]
+        )
+        
+        return observation

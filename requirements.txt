@@ -1,0 +1,8 @@
+asgiref==3.11.1
+Django==6.0.6
+numpy==2.4.6
+pgvector==0.4.2
+python-dotenv==1.2.2
+sqlparse==0.5.5
+tzdata==2026.2
+ulid-py==1.1.0
