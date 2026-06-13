@@ -7,7 +7,7 @@ from namespaces.models import Namespace
 from agents.models import Agent
 from sources.models import Source
 
-from memory.serializers import (StoreMemorySerializer)
+from memory.serializers import (StoreMemorySerializer, MemoryDetailSerializer)
 
 from services.observations.observation_service import (
     ObservationService
@@ -16,6 +16,7 @@ from services.observations.observation_service import (
 from services.memory.memory_service import (
     MemoryService
 )
+from services.memory.retrieval_service import MemoryRetrievalService
 
 class StoreMemoryView(APIView):
     
@@ -69,3 +70,20 @@ class StoreMemoryView(APIView):
             },
             status=status.HTTP_201_CREATED
         )
+
+
+class MemoryDetailView(APIView):
+    
+    def get(self, request, memory_id):
+        
+        memory = (
+            MemoryRetrievalService.get_memory(
+                memory_id
+            )
+        )
+        
+        serializer = (
+            MemoryDetailSerializer(memory)
+        )
+        
+        return Response(serializer.data)
