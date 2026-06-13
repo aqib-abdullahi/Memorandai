@@ -1,6 +1,6 @@
 from django.urls import path
 
-from .views import StoreMemoryView, MemoryDetailView
+from .views import StoreMemoryView, MemoryDetailView, MemoryListView
 
 urlpatterns = [
     path(
@@ -13,6 +13,12 @@ urlpatterns = [
         "<str:memory_id>/",
         MemoryDetailView.as_view(),
         name="memory-detail",
+
+    ),
+       path(
+        "",
+        MemoryListView.as_view(),
+        name="memory-list",
 
     ),
 ]

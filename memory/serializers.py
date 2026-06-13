@@ -31,3 +31,21 @@ class MemoryDetailSerializer(serializers.ModelSerializer):
             "content",
             "created_at",
         ]
+    
+class MemoryListSerializer(serializers.ModelSerializer):
+    
+    content = serializers.CharField(
+        source="content_record.content"
+    )
+    
+    class Meta:
+        model = Memory
+        
+        fields = [
+            "id",
+            "memory_type",
+            "status",
+            "importance_score",
+            "content",
+            "created_at",
+        ]

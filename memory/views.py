@@ -2,12 +2,18 @@ from django.shortcuts import render, get_object_or_404
 from rest_framework.views import APIView
 from rest_framework.response import Response
 from rest_framework import status
+from rest_framework.generics import ListAPIView
 
 from namespaces.models import Namespace
 from agents.models import Agent
 from sources.models import Source
+from core.pagination import MemoryPagination
 
-from memory.serializers import (StoreMemorySerializer, MemoryDetailSerializer)
+from memory.serializers import (
+    StoreMemorySerializer,
+    MemoryDetailSerializer,
+    MemoryListSerializer
+)
 
 from services.observations.observation_service import (
     ObservationService
@@ -87,3 +93,28 @@ class MemoryDetailView(APIView):
         )
         
         return Response(serializer.data)
+
+class MemoryListView(ListAPIView):
+    
+    serializer_class = (MemoryListSerializer)
+    
+    pagination_class = (MemoryPagination)
+    
+    def get_queryset(self):
+        
+        return (
+            MemoryRetrievalService.list_memories(
+                namespace_id=self.request.GET.get(
+                    "namespace_id"
+                ),
+                agent_id=self.request.GET.get(
+                    "agent_id"
+                ),
+                memory_type=self.request.GET.get(
+                    "memory_type"
+                ),
+                status=self.request.GET.get(
+                    "status"
+                ),
+            )
+        )
