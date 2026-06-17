@@ -3,7 +3,7 @@ from django.db import models
 
 class MemoryType(models.TextChoices):
     WORKING = "working", "Working"
-    SEMANTIC = "semantic", "Semanticc"
+    SEMANTIC = "semantic", "Semantic"
     EPISODIC = "episodic", "Episodic"
     PROCEDURAL = "procedural", "Procedural"
 

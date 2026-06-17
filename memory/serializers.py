@@ -49,3 +49,9 @@ class MemoryListSerializer(serializers.ModelSerializer):
             "content",
             "created_at",
         ]
+
+class UpdateMemorySerializer(serializers.Serializer):
+    
+    content = serializers.CharField(
+        max_length=10000
+    )

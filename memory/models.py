@@ -2,6 +2,7 @@ from django.db import models
 from core.models import BaseModel
 from core.validators.score_validator import validate_score
 from .managers import ActiveMemoryManager
+from core.choices.memory import MemoryStatus
 
 
 class Memory(BaseModel):
@@ -27,7 +28,8 @@ class Memory(BaseModel):
     
     status = models.CharField(
         max_length=20,
-        default="active"
+        default=MemoryStatus.ACTIVE,
+        choices=MemoryStatus
     )
     
     importance_score = models.FloatField(

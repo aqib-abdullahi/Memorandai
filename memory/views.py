@@ -8,11 +8,13 @@ from namespaces.models import Namespace
 from agents.models import Agent
 from sources.models import Source
 from core.pagination import MemoryPagination
+from core.choices.memory import MemoryStatus
 
 from memory.serializers import (
     StoreMemorySerializer,
     MemoryDetailSerializer,
-    MemoryListSerializer
+    MemoryListSerializer,
+    UpdateMemorySerializer
 )
 
 from services.observations.observation_service import (
@@ -117,4 +119,80 @@ class MemoryListView(ListAPIView):
                     "status"
                 ),
             )
+        )
+    
+
+class MemoryUpdateView(APIView):
+    
+    def patch(self, request, memory_id):
+        
+        serializer = UpdateMemorySerializer(
+            data=request.data
+        )
+        
+        serializer.is_valid(
+            raise_exception=True
+        )
+        
+        memory = (
+            MemoryRetrievalService.get_memory(
+            memory_id
+            )
+        )
+        
+        memory = (
+            MemoryService.update_content(
+                memory,
+                serializer.validated_data["content"]
+            )
+        )
+        
+        return Response (
+            {
+                "id": memory.id,
+                "version": memory.version,
+                "status": memory.status,
+            }
+        )
+
+
+class MemoryArchiveView(APIView):
+    
+    def post(
+        self,
+        request,
+        memory_id,
+    ):
+        memory = (
+            MemoryRetrievalService.get_memory(
+                memory_id
+            )
+        )
+        
+        MemoryService.archive(memory)
+        
+        return Response(
+            {
+                "status": "archived"
+            }
+        )
+
+class MemoryDeleteView(APIView):
+    
+    def delete(
+        self,
+        request,
+        memory_id
+    ):
+        
+        memory = (
+            MemoryRetrievalService.get_memory(
+                memory_id
+            )
+        )
+        
+        MemoryService.delete(memory)
+        
+        return Response(
+            status=status.HTTP_204_NO_CONTENT
         )

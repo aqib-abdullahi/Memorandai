@@ -1,5 +1,6 @@
 from django.shortcuts import get_object_or_404
 from memory.models import Memory
+from core.choices.memory import MemoryStatus
 
 
 class MemoryRetrievalService:
@@ -8,7 +9,9 @@ class MemoryRetrievalService:
     def get_memory(cls, memory_id):
         
         return get_object_or_404(
-            Memory.objects.select_related(
+            Memory.objects.exclude(
+                status=MemoryStatus.DELETED
+            ).select_related(
                 "content_record",
                 "namespace",
                 "agent",
@@ -25,7 +28,9 @@ class MemoryRetrievalService:
         memory_type=None,
         status=None,   
     ):
-        queryset = Memory.objects.select_related(
+        queryset = Memory.objects.exclude(
+            status=MemoryStatus.DELETED
+        ).select_related(
             "content_record",
             "namespace",
             "agent",

@@ -21,6 +21,11 @@ class EventType(models.TextChoices):
         "memory_deleted",
         "Memory Deleted"
     )
+    
+    MEMORY_UPDATED = (
+        "memory_updated",
+        "Memory Updated"
+    )
 
 class Status(models.TextChoices):
         PENDING = "pending", "Pending"
