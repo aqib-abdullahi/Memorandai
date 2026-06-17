@@ -1,5 +1,6 @@
 from django.db import models
 from core.models import BaseModel
+from core.choices.source import SourceType, SourceStatus
 
 
 class Source(BaseModel):
@@ -9,7 +10,8 @@ class Source(BaseModel):
     )
     
     source_type = models.CharField(
-        max_length=50
+        max_length=50,
+        choices=SourceType.choices
     )
     
     external_id = models.CharField(
@@ -18,10 +20,29 @@ class Source(BaseModel):
         null=True
     )
     
-    title = models,models.CharField(
-        max_length=255
+    title = models.CharField(
+        max_length=255,
+        null=True
+        
+    )
+    
+    description = models.TextField(
+        blank=True
+    )
+    
+    status = models.CharField(
+        max_length=20,
+        choices=SourceStatus.choices,
+        default=SourceStatus.ACTIVE
     )
     
     metadata = models.JSONField(
         default=dict
     )
+    
+    class Meta:
+        indexes = [
+            models.Index(fields=["namespace"]),
+            models.Index(fields=["source_type"]),
+            models.Index(fields=["external_id"]),
+        ]
