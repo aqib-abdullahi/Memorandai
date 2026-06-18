@@ -40,7 +40,6 @@ class Memory(BaseModel):
     confidence_score = models.FloatField(
         default=0.5,
         validators=[validate_score]
-        
     )
     
     version = models.IntegerField(

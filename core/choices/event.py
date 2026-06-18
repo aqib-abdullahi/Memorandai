@@ -94,16 +94,16 @@ class EventType(models.TextChoices):
     )
     
     
-class Status(models.TextChoices):
-        PENDING = "pending", "Pending"
-        RUNNING = "running", "Running"
-        COMPLETED = "completed", "Completed"
-        FAILED = "failed", "Failed"
+# class Status(models.TextChoices):
+#         PENDING = "pending", "Pending"
+#         RUNNING = "running", "Running"
+#         COMPLETED = "completed", "Completed"
+#         FAILED = "failed", "Failed"
     
-class ProcessingStage(models.TextChoices):
-    RECEIVED = "received", "Received"
-    MEMORY_CREATED = "memory_created", "Memory Created"
-    EMBEDDING_GENERATED = "embedding_generated", "Embedding Generated"
-    ENTITIES_EXTRACTED = "entities_extracted", "Entities Extracted"
-    RELATIONSHIPS_CREATED = "relationships_created", "Relationships Created"
-    COMPLETED = "completed", "Completed"
+# class ProcessingStage(models.TextChoices):
+#     RECEIVED = "received", "Received"
+#     MEMORY_CREATED = "memory_created", "Memory Created"
+#     EMBEDDING_GENERATED = "embedding_generated", "Embedding Generated"
+#     ENTITIES_EXTRACTED = "entities_extracted", "Entities Extracted"
+#     RELATIONSHIPS_CREATED = "relationships_created", "Relationships Created"
+#     COMPLETED = "completed", "Completed"

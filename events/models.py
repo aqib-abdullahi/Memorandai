@@ -1,6 +1,8 @@
 from django.db import models
-from core.choices.event import Status, ProcessingStage
+# from core.choices.event import Status, ProcessingStage
+from core.choices.observation import ProcessingStage, ObservationStatus
 from core.models import BaseModel
+from core.choices.entity import Entitytype
 
 
 class Event(BaseModel):
@@ -9,10 +11,11 @@ class Event(BaseModel):
         db_index=True
     )
     
-    
     entity_type = models.CharField(
         max_length=100,
         db_index=True,
+        default="memory",
+        choices=Entitytype.choices
     )
     
     entity_id = models.CharField(
@@ -79,8 +82,8 @@ class ProcessingLog(BaseModel):
 
     status = models.CharField(
         max_length=20,
-        choices=Status.choices,
-        default=Status.PENDING,
+        choices=ObservationStatus.choices,
+        default=ObservationStatus.PENDING,
         db_index=True,
     )
 

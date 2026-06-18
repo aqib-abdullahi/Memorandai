@@ -1,5 +1,6 @@
 from django.db import models
 from core.models import BaseModel
+from core.choices.observation import ProcessingStage, ObservationStatus
 
 
 class Observation(BaseModel):
@@ -23,12 +24,14 @@ class Observation(BaseModel):
     
     status = models.CharField(
         max_length=20,
-        default="pending"
+        default="pending",
+        choices=ObservationStatus.choices
     )
     
     processing_stage = models.CharField(
         max_length=50,
-        default="received"
+        default="received",
+        choices=ProcessingStage.choices
     )
     
     class Meta:
