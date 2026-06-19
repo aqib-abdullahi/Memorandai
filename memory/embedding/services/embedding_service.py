@@ -1,12 +1,14 @@
 from memory.embedding.providers.factory import (
     EmbeddingProviderFactory
 )
-from core.choices.observation import ProcessingStage
+from core.choices.observation import ProcessingStage, ObservationStatus
 from events.models import Event
 from core.choices.event import EventType
 # from ....services.events.event_service import EventService
 from services.events.event_service import EventService
 from core.choices.entity import Entitytype
+from services.events.processing_log_service import ProcessingLogService
+from services.events.failure_log_service import FailureLogService
 
 
 class EmbeddingService:
@@ -34,13 +36,24 @@ class EmbeddingService:
         #     event_type=EventType.EMBEDDING_STARTED,
         #     source=memory_content.memory
         # )
-    
+
         try:
+            # ProcessingLog.objects.create(
+            #     observation=observation,
+            #     stage=ProcessingStage.EMBEDDING_GENERATED,
+            #     status=ObservationStatus.PROCESSING
+            # )
+            log = ProcessingLogService.start(observation=observation,
+                                status=ObservationStatus.PROCESSING,
+                                stage=ProcessingStage.EMBEDDING_GENERATED)
+            
             embedding = provider.generate_embedding(
                 memory_content.content
             )
             
             memory_content.embedding = embedding
+            
+            memory_content.embedding_version = "1.0"
             
             memory_content.embedding_model = (
                 provider.model_name
@@ -83,9 +96,19 @@ class EmbeddingService:
             #     source=memory_content.memory
             # )
             
+            ProcessingLogService.complete(log)
+            
             return embedding
         
         except Exception as exc:
+            
+            FailureLogService.create(
+                observation=observation,
+                stage=ProcessingStage.EMBEDDING_GENERATED,
+                error_type=type(exc).__name__,
+                error_message=str(exc)
+                                
+            )
             
             EventService.create_event(
                 event_type=EventType.EMBEDDING_FAILED,
@@ -96,6 +119,7 @@ class EmbeddingService:
                     "error": str(exc)
                 }
             )
+            
             
             # Event.objects.create(
             #     event_type=EventType.EMBEDDING_FAILED,

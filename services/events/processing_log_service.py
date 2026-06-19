@@ -1,19 +1,22 @@
 from events.models import ProcessingLog
 from django.utils import timezone
+from core.choices.observation import ObservationStatus
 
 
-class ProcessingLog:
+class ProcessingLogService:
     
     @classmethod
     def start(
         cls,
         observation,
+        status,
         stage,
     ):
         return ProcessingLog.objects.create(
             observation=observation,
             stage=stage,
-            status="running"
+            status=status,
+            started_at = timezone.now()
         )
     
     @classmethod
@@ -21,7 +24,7 @@ class ProcessingLog:
         cls,
         log,
     ):
-        log.status = "completed"
+        log.status = ObservationStatus.COMPLETED
         
         log.completed_at = timezone.now()
         

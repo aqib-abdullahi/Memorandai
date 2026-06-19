@@ -63,6 +63,9 @@ class ObservationService:
 
 class ObservationProcessingService:
     
+    def process(self, memory):
+        self.process_embedding(memory)
+    
     def process_embedding(self, memory_content):
         
         EmbeddingService().generate_for_memory(memory_content)
