@@ -5,6 +5,10 @@ from core.choices.observation import(
 )
 from core.choices.event import EventType
 from services.events.event_service import EventService
+from memory.embedding.services.embedding_service import(
+    EmbeddingService
+)
+from memory.models import Memory
 
 
 class ObservationService:
@@ -55,3 +59,10 @@ class ObservationService:
         )
         
         return observation
+
+
+class ObservationProcessingService:
+    
+    def process_embedding(self, memory_content):
+        
+        EmbeddingService().generate_for_memory(memory_content)

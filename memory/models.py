@@ -18,7 +18,8 @@ class Memory(BaseModel):
     
     observation = models.ForeignKey(
         "observations.Observation",
-        on_delete=models.CASCADE
+        on_delete=models.CASCADE,
+        related_name="memory"
     )
     
     memory_type = models.CharField(
@@ -90,7 +91,7 @@ class MemoryContent(BaseModel):
     )
     
     embedding = models.JSONField(
-        default=list,
+        null=True,
         blank=True
     )
     

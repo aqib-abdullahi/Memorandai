@@ -18,13 +18,15 @@ from memory.serializers import (
 )
 
 from services.observations.observation_service import (
-    ObservationService
+    ObservationService,
+    ObservationProcessingService
 )
 
 from services.memory.memory_service import (
     MemoryService
 )
 from services.memory.retrieval_service import MemoryRetrievalService
+from memory.models import MemoryContent
 
 class StoreMemoryView(APIView):
     
@@ -68,6 +70,14 @@ class StoreMemoryView(APIView):
             MemoryService.create_from_observation(
                 observation
             )
+        )
+        
+        memory_content = MemoryContent.objects.get(
+            memory=memory
+        )
+        
+        ObservationProcessingService().process_embedding(
+            memory_content
         )
         
         return Response (
