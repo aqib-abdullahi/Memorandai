@@ -27,6 +27,7 @@ from services.memory.memory_service import (
 )
 from services.memory.retrieval_service import MemoryRetrievalService
 from memory.models import MemoryContent
+from memory.tasks import process_memory
 
 class StoreMemoryView(APIView):
     
@@ -76,8 +77,11 @@ class StoreMemoryView(APIView):
             memory=memory
         )
         
-        ObservationProcessingService().process_embedding(
-            memory_content
+        # ObservationProcessingService().process_embedding(
+        #     memory_content
+        # )
+        process_memory.delay(
+            str(memory.id)
         )
         
         return Response (
