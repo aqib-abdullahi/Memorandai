@@ -50,6 +50,7 @@ INSTALLED_APPS = [
     'namespaces',
     'sources',
     'rest_framework',
+    'pgvector.django',
 ]
 
 MIDDLEWARE = [

@@ -53,6 +53,8 @@ class EmbeddingService:
             
             memory_content.embedding = embedding
             
+            memory_content.embedding_vector = embedding
+            
             memory_content.embedding_version = "1.0"
             
             memory_content.embedding_model = (
@@ -62,6 +64,7 @@ class EmbeddingService:
             memory_content.save(
                 update_fields=[
                     "embedding",
+                    "embedding_vector",
                     "embedding_model",
                     "updated_at"
                 ]

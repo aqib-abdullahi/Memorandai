@@ -74,7 +74,7 @@ class Memory(BaseModel):
             ),
         ]
 
-# from pgvector.django import VectorField
+from pgvector.django import VectorField
 
 class MemoryContent(BaseModel):
     memory = models.OneToOneField(
@@ -91,6 +91,12 @@ class MemoryContent(BaseModel):
     )
     
     embedding = models.JSONField(
+        null=True,
+        blank=True
+    )
+    
+    embedding_vector = VectorField(
+        dimensions=384,
         null=True,
         blank=True
     )
