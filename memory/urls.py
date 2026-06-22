@@ -6,10 +6,16 @@ from .views import (
     MemoryListView,
     MemoryArchiveView,
     MemoryUpdateView,
-    MemoryDeleteView
+    MemoryDeleteView,
+    SearchMemoryView
 )
 
 urlpatterns = [
+    path(
+        "search/",
+        SearchMemoryView.as_view(),
+        name="memory-search"
+    ),
     path(
         "store/",
         StoreMemoryView.as_view(),

@@ -14,7 +14,8 @@ from memory.serializers import (
     StoreMemorySerializer,
     MemoryDetailSerializer,
     MemoryListSerializer,
-    UpdateMemorySerializer
+    UpdateMemorySerializer,
+    MemorySearchSerializer
 )
 
 from services.observations.observation_service import (
@@ -26,6 +27,7 @@ from services.memory.memory_service import (
     MemoryService
 )
 from services.memory.retrieval_service import MemoryRetrievalService
+from memory.retrieval.services.embedding_retrieval_service import EmbeddingRetrievalService
 from memory.models import MemoryContent
 from memory.tasks import process_memory
 
@@ -210,3 +212,26 @@ class MemoryDeleteView(APIView):
         return Response(
             status=status.HTTP_204_NO_CONTENT
         )
+
+class SearchMemoryView(APIView):
+    
+    def post(self,request):
+        serializer = MemorySearchSerializer(
+            data=request.data
+        )
+        
+        serializer.is_valid(
+            raise_exception=True
+        )
+        
+        results = (
+            EmbeddingRetrievalService().search(
+                query=serializer.validated_data["query"],
+                namespace_id=serializer.validated_data["namespace_id"],
+                limit=serializer.validated_data["limit"]
+            )
+        )
+        
+        print("RESULTS:", results)
+        
+        return Response(results)

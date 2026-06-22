@@ -55,3 +55,11 @@ class UpdateMemorySerializer(serializers.Serializer):
     content = serializers.CharField(
         max_length=10000
     )
+
+
+class MemorySearchSerializer(serializers.Serializer):
+    namespace_id = serializers.CharField()
+    query = serializers.CharField()
+    limit = serializers.IntegerField(
+        default=10
+    )
