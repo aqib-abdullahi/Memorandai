@@ -11,6 +11,8 @@ class EmbeddingRetrievalService:
     def search(
         self,
         query,
+        namespace_id,
+        agent_id=None,
         limit=10
     ):
         embedding_provider = (
@@ -24,6 +26,8 @@ class EmbeddingRetrievalService:
         # retrieval
         retrieved = PgVectorRetrievalProvider().search(
             query_embedding=query_embedding,
+            namespace_id=namespace_id,
+            agent_id=agent_id,
             limit=limit
         )
         
