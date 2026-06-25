@@ -11,6 +11,7 @@ class ProcessingStage(models.TextChoices):
     RECEIVED = "received", "Received"
     MEMORY_CREATED = "memory_created", "Memory Created"
     EMBEDDING_GENERATED = "embedding_generated", "Embedding Generated"
+    ENTITY_EXTRACTION = "entity_extraction", "Entity Extraction"
     ENTITY_EXTRACTION_STARTED = "entity_extraction_started", "Entity Extraction Started"
     ENTITIES_EXTRACTED = "entities_extracted", "Entities Extracted"
     RELATIONSHIPS_CREATED = "relationships_created", "Relationships Created"

@@ -11,7 +11,7 @@ class MemoryEntityService:
                 memory=memory,
                 entity=entity,
                 defaults={
-                    "confidence_Score": confidence_score
+                    "confidence_score": confidence_score
                 }
             
             )

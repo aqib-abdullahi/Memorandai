@@ -66,6 +66,26 @@ class EventType(models.TextChoices):
         "Entity Updated"
     )
     
+    ENTITY_EXTRACTION = (
+        "entity_extraction",
+        "Entity Extraction"
+    )
+    
+    ENTITY_EXTRACTION_STARTED = (
+        "entity_extraction_started",
+        "Entity Extraction Started"
+    )
+    
+    ENTITY_EXTRACTION_COMPLETED = (
+        "entity_extraction_completed",
+        "Entity Extraction Completed"
+    )
+    
+    ENTITY_EXTRACTION_FAILED = (
+        "entity_extraction_failed",
+        "Entity Extraction Failed"
+    )
+    
     # Relationships
     RELATIONSHIP_CREATED = (
         "relationship_created",
