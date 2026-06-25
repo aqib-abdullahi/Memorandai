@@ -6,7 +6,7 @@ from events.models import Event
 from core.choices.event import EventType
 # from ....services.events.event_service import EventService
 from services.events.event_service import EventService
-from core.choices.entity import Entitytype
+from core.choices.entity import EntityType as EventEntitityType
 from services.events.processing_log_service import ProcessingLogService
 from services.events.failure_log_service import FailureLogService
 
@@ -25,7 +25,7 @@ class EmbeddingService:
         
         EventService.create_event(
             event_type=EventType.EMBEDDING_STARTED,
-            entity_type=Entitytype.OBSERVATION,
+            entity_type=EntityType.OBSERVATION,
             entity_id=str(observation.id),
             payload={
                 "model": provider.model_name,
@@ -87,7 +87,7 @@ class EmbeddingService:
             
             EventService.create_event(
                 event_type=EventType.EMBEDDING_GENERATED,
-                entity_type=Entitytype.OBSERVATION,
+                entity_type=EntityType.OBSERVATION,
                 entity_id=str(observation.id),
                 payload={
                 "model": provider.model_name,
@@ -115,7 +115,7 @@ class EmbeddingService:
             
             EventService.create_event(
                 event_type=EventType.EMBEDDING_FAILED,
-                entity_type=Entitytype.OBSERVATION,
+                entity_type=EntityType.OBSERVATION,
                 entity_id=str(observation.id),
                 payload={
                     "model": provider.model_name,

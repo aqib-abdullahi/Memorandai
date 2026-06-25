@@ -51,6 +51,7 @@ INSTALLED_APPS = [
     'sources',
     'rest_framework',
     'pgvector.django',
+    'knowledge_graph',
 ]
 
 MIDDLEWARE = [

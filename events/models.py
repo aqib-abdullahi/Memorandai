@@ -2,7 +2,7 @@ from django.db import models
 # from core.choices.event import Status, ProcessingStage
 from core.choices.observation import ProcessingStage, ObservationStatus
 from core.models import BaseModel
-from core.choices.entity import Entitytype
+from core.choices.entity import EntityType as EventEntityType
 
 
 class Event(BaseModel):
@@ -15,7 +15,7 @@ class Event(BaseModel):
         max_length=100,
         db_index=True,
         default="memory",
-        choices=Entitytype.choices
+        choices=EventEntityType.choices
     )
     
     entity_id = models.CharField(
