@@ -97,6 +97,21 @@ class EventType(models.TextChoices):
         "Relationship Updated"
     )
     
+    RELATIONSHIP_EXTRACTION_STARTED = (
+        "relationship_extraction_started",
+        "Relationship Extraction Started"
+    )
+    
+    RELATIONSHIP_EXTRACTION_COMPLETED = (
+        "relationship_extraction_completed",
+        "Relationship Extraction Completed"
+    )
+    
+    RELATIONSHIP_EXTRACTION_FAILED = (
+        "relationship_extraction_failed",
+        "Relationship Extraction Failed"
+    )
+    
     # Reflection
     REFLECTION_STARTED = (
         "reflection_started",

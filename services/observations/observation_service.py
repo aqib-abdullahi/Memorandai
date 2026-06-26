@@ -65,7 +65,12 @@ from knowledge_graph.services.entity_extraction_service import (
     EntityExtractionService
 )
 
-from knowledge_graph.services.entity_processing_service import EntityProcessingService
+from knowledge_graph.services.entity_processing_service import (
+    EntityProcessingService
+)
+from knowledge_graph.services.relationship_processing_service import (
+    RelationshipProcessingService
+)
 
 class ObservationProcessingService:
     
@@ -73,14 +78,19 @@ class ObservationProcessingService:
         
         self.process_embedding(memory)
         
-        self.process_entities(memory)
+        self.process_entity(memory)
         
-        EntityProcessingService().process(memory)
+        self.process_relationships(memory)
+        
     
     def process_embedding(self, memory):
         
         EmbeddingService().generate_for_memory(memory_content=memory.content_record)
     
-    def process_entities(self, memory):
+    def process_entity(self, memory):
         
-        EntityExtractionService().process_memory(memory)
+        EntityProcessingService().process(memory)
+    
+    def process_relationships(self, memory):
+        
+        RelationshipProcessingService().process(memory)
