@@ -8,7 +8,7 @@ class RelationshipService:
         
         relationship, _ = (
             Relationship.objects.get_or_create(
-                name=relationship_name
+                name=relationship_name.strip().lower()
             )
         )
         

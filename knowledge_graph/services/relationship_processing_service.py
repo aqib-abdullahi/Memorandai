@@ -46,7 +46,7 @@ class RelationshipProcessingService:
                 RelationshipExtractionService().process_memory(memory)
             )
             
-            observation.processing_stage = ProcessingStage.ENTITY_EXTRACTION
+            observation.processing_stage = ProcessingStage.RELATIONSHIP_EXTRACTION
 
             observation.save(
                 update_fields=[

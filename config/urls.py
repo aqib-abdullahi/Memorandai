@@ -20,4 +20,5 @@ from django.urls import path, include
 urlpatterns = [
     path('admin/', admin.site.urls),
     path("api/v1/memory/", include("memory.urls")),
+    path("api/v1/knowledge-graph/", include("knowledge_graph.urls")),
 ]

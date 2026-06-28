@@ -32,7 +32,7 @@ class EntityExtractionService:
         entities = []
         
         for ent in doc.ents:
-            
+            print(ent.text, ent.label_)
             entity_type = (
                 self.ENTITY_MAP.get(
                     ent.label_,
