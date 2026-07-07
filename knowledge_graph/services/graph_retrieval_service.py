@@ -1,11 +1,11 @@
 from memory.models import Memory
-
+from knowledge_graph.models import Entity
+from memory.retrieval.retrieval_result import RetrievalResult
 from memory.retrieval.services.embedding_retrieval_service import (
     EmbeddingRetrievalService,
 )
-
-from knowledge_graph.services.graph_traversal_service import (
-    GraphTraversalService,
+from knowledge_graph.services.path_traversal_service import (
+    PathTraversalService
 )
 
 
@@ -14,17 +14,15 @@ class GraphRetrievalService:
     def __init__(self):
 
         self.embedding = EmbeddingRetrievalService()
+        self.graph = PathTraversalService()
 
-        self.graph = GraphTraversalService()
-
-    def retrieve(
-        self,
-        query,
-        namespace_id,
-        agent_id=None,
-        limit=5,
-        graph_depth=2,
-    ):
+    def retrieve(self,
+                 query,
+                 namespace_id,
+                 agent_id=None,
+                 limit=5,
+                 graph_depth=2,
+                 ):
 
         vector_results = self.embedding.search(
             query=query,
@@ -33,48 +31,58 @@ class GraphRetrievalService:
             limit=limit,
         )
 
-        memory_ids = [
-            item["memory_id"]
-            for item in vector_results
-        ]
+        retrieval_results = []
+        seen_memory_ids = set()
+        seed_entities = set()
 
-        memories = Memory.objects.filter(
-            id__in=memory_ids
-        )
+        # Vector Results
+        for item in vector_results:
 
-        entities = set()
-
-        for memory in memories:
-
-            for link in memory.memory_entities.all():
-
-                entities.add(link.entity)
-
-        expanded_entities = set()
-
-        for entity in entities:
-
-            expanded_entities.add(entity)
-
-            expanded_entities.update(
-
-                self.graph.expand(
-                    entity,
-                    max_depth=graph_depth,
+            memory = (
+                Memory.objects
+                .prefetch_related(
+                    "memory_entities__entity"
                 )
-
+                .select_related(
+                    "content_record"
+                )
+                .get(id=item["memory_id"])
             )
 
-        related_memories = {}
+            retrieval_results.append(
+                RetrievalResult(
+                    memory=memory,
+                    retrieval_type="vector",
+                    score=1 - item["distance"],
+                )
+            )
 
-        for entity in expanded_entities:
+            seen_memory_ids.add(memory.id)
+            for link in memory.memory_entities.all():
+                seed_entities.add(link.entity)
 
+        
+        # Graph Expansion
+        expanded_paths = []
+        for entity in seed_entities:
+            expanded_paths.extend(
+                self.graph.expand(entity, max_depth=graph_depth)
+            )
+        
+        for item in expanded_paths:
+            entity = item["entity"]
             for link in entity.memory_entities.all():
+                if link.memory.id in seen_memory_ids:
+                    continue
+                seen_memory_ids.add(link.memory.id)
+                retrieval_results.append(
+                    RetrievalResult(
+                        memory=memory,
+                        retrieval_type="graph",
+                        depth=item["depth"],
+                        path=item["path"],
+                    )
 
-                related_memories[
-                    str(link.memory.id)
-                ] = link.memory
+                )
 
-        return list(
-            related_memories.values()
-        )
+        return retrieval_results
