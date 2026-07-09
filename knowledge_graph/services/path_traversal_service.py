@@ -51,6 +51,7 @@ class PathTraversalService:
                         "depth": depth + 1,
                         "path": new_path,
                         "hop_count": len(new_path),
+                        "edge": edge,
                     }
                 )
                 queue.append((target, new_path, depth + 1))

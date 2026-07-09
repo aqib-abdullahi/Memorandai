@@ -10,8 +10,10 @@ class LocalEmbeddingProvider(BaseEmbeddingProvider):
         # super().__init__()
         if LocalEmbeddingProvider._model is None:
             LocalEmbeddingProvider._model = SentenceTransformer(
-                "sentence-transformers/all-MiniLM-L6-v2"
+                "sentence-transformers/all-MiniLM-L6-v2",
+                local_files_only=True,
             )
+            print("Loaded Successfully")
         
         self.model = LocalEmbeddingProvider._model
     

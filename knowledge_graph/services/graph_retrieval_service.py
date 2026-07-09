@@ -70,19 +70,35 @@ class GraphRetrievalService:
             )
         
         for item in expanded_paths:
-            entity = item["entity"]
-            for link in entity.memory_entities.all():
-                if link.memory.id in seen_memory_ids:
-                    continue
-                seen_memory_ids.add(link.memory.id)
-                retrieval_results.append(
-                    RetrievalResult(
-                        memory=memory,
-                        retrieval_type="graph",
-                        depth=item["depth"],
-                        path=item["path"],
-                    )
-
+            edge = item["edge"]
+            if edge.memory is None:
+                continue
+            memory = edge.memory
+            if memory.id in seen_memory_ids:
+                continue
+            seen_memory_ids.add(memory.id)
+            retrieval_results.append(
+                RetrievalResult(
+                    memory=memory,
+                    retrieval_type="graph",
+                    depth=item["depth"],
+                    path=item["path"],
                 )
+            )
+        # for item in expanded_paths:
+        #     entity = item["entity"]
+        #     for link in entity.memory_entities.all():
+        #         if link.memory.id in seen_memory_ids:
+        #             continue
+        #         seen_memory_ids.add(link.memory.id)
+        #         retrieval_results.append(
+        #             RetrievalResult(
+        #                 memory=memory,
+        #                 retrieval_type="graph",
+        #                 depth=item["depth"],
+        #                 path=item["path"],
+        #             )
+
+        #         )
 
         return retrieval_results

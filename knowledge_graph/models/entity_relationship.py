@@ -5,6 +5,14 @@ from core.models import BaseModel
 
 class EntityRelationship(BaseModel):
 
+    memory = models.ForeignKey(
+        "memory.Memory",
+        on_delete=models.CASCADE,
+        related_name="entity_relationships",
+        null=True,
+        blank=True,
+    )
+    
     source_entity = models.ForeignKey(
         "knowledge_graph.Entity",
         on_delete=models.CASCADE,
