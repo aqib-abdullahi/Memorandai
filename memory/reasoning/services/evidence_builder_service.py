@@ -8,6 +8,7 @@ class EvidenceBuilderService:
             memory = result.memory
             evidence.append(
                 Evidence(
+                    memory_id=str(memory.id),
                     memory=result.memory,
                     content=result.memory.content_record.content,
                     retrieval_type=result.retrieval_type,
